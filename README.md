@@ -1,3 +1,5 @@
+<a href="https://rupello.github.io/quantum-explainer/" target="_blank" rel="noopener noreferrer"><strong>▶ Open the interactive page in a new tab</strong></a>
+
 # Quantum Mechanics, Simply Explained
 
 A single-page explainer covering Schrödinger vs Heisenberg, the Copenhagen interpretation, spin, superposition and measurement, and how these lead to quantum computers. It includes two interactive demos:
