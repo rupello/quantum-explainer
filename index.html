@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Mechanics, Simply Explained</title>
+<meta name="description" content="Schrödinger vs Heisenberg, the Copenhagen interpretation, spin, superposition and measurement, and how it all leads to quantum computers — with an interactive Stern–Gerlach demo.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Quantum Mechanics, Simply Explained</h1>
+    <p class="lede">From Schrödinger and Heisenberg to spin, measurement and quantum computers, in plain language, with an interactive experiment you can run yourself.</p>
+    <nav aria-label="Contents">
+      <a href="#founders">Schrödinger vs Heisenberg</a>
+      <a href="#copenhagen">Copenhagen</a>
+      <a href="#demo">Try it</a>
+      <a href="#spin">What is spin?</a>
+      <a href="#tilt">Tilt &amp; odds</a>
+      <a href="#erase">Asking again</a>
+      <a href="#computers">Quantum computers</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="founders">
+  <h2>Schrödinger vs Heisenberg</h2>
+  <p>In 1925–26, Werner Heisenberg and Erwin Schrödinger each produced a version of quantum mechanics. The surprise is that the two turned out to be <strong>the same theory written in two different ways</strong>.</p>
+  <ul>
+    <li><strong>Heisenberg, matrix mechanics.</strong> Don't try to picture what an electron does between measurements. Keep track only of the things you can measure, such as the colours of light an atom gives off, and arrange them in tables of numbers (matrices).</li>
+    <li><strong>Schrödinger, wave mechanics.</strong> Describe every particle with a wave that spreads, ripples and changes smoothly over time according to his equation. This version gives you a picture.</li>
+  </ul>
+  <p>Schrödinger and Dirac later showed that the two versions always give the same answers. Physicists now use whichever is handier for the problem at hand. In short, Heisenberg gave us the bookkeeping and Schrödinger gave us the picture.</p>
+
+  <h3>Their famous ideas</h3>
+  <p><strong>Heisenberg's uncertainty principle:</strong> you can't know exactly where a particle is and exactly how fast it's moving at the same moment. This isn't a problem with our instruments. It's built into nature. Think of a musical note: a very short blip has no clear pitch, and a clear pitch needs a longer stretch of sound.</p>
+  <p><strong>Schrödinger's cat:</strong> a thought experiment Schrödinger meant as criticism, not as something he believed. Put a cat in a sealed box with a device that kills it if a single atom decays. If you take quantum rules literally, the cat would be both alive and dead until someone looks. His point was that something about how we read quantum mechanics must be missing.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th></th><th>Heisenberg</th><th>Schrödinger</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Version of the theory</th><td>Matrix mechanics: tables of measurable numbers</td><td>Wave mechanics: smooth waves</td></tr>
+      <tr><th scope="row">Style</th><td>Abstract, no pictures</td><td>Something you can visualise</td></tr>
+      <tr><th scope="row">Famous idea</th><td>The uncertainty principle</td><td>The cat thought experiment</td></tr>
+      <tr><th scope="row">Attitude</th><td>Comfortable with quantum strangeness</td><td>Uneasy with it</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="copenhagen">
+  <h2>The Copenhagen interpretation</h2>
+  <p>The "Copenhagen school" was the group of physicists around Niels Bohr in the 1920s, with Heisenberg as his best-known younger colleague. The equations tell you <em>how to calculate</em>. Their interpretation answers a different question: <em>what is actually going on?</em></p>
+  <ol>
+    <li><strong>Superposition until measured.</strong> Before a measurement, a particle has no definite value. The wave function lists the possible results and how likely each one is.</li>
+    <li><strong>"Collapse" on measurement.</strong> Measuring gives one definite result. Which result you get is truly random, and the theory only gives the odds.</li>
+    <li><strong>Complementarity.</strong> Light and electrons act like waves in some experiments and like particles in others, never both at once. Bohr saw these as two halves of a complete description.</li>
+    <li><strong>Classical instruments.</strong> Measuring devices and their results are described in ordinary, everyday terms.</li>
+    <li><strong>Don't ask what's "really" there.</strong> Physics predicts what we will observe. It doesn't describe a hidden reality underneath.</li>
+  </ol>
+  <p><strong>The pushback.</strong> Einstein disliked the built-in randomness ("God does not play dice"). Schrödinger's cat was aimed at the Copenhagen view: where is the line between the quantum atom and the everyday cat? That question, the <em>measurement problem</em>, is still open. Rival interpretations such as Many-Worlds and pilot-wave theory predict the same experimental results. They disagree only about what's happening behind the numbers.</p>
+</section>
+
+<section id="demo">
+  <h2>Try it: the Stern–Gerlach experiment</h2>
+  <p>In 1922 Otto Stern and Walther Gerlach fired silver atoms through a specially shaped magnet. Each atom behaves like a tiny bar magnet, and the magnet pushes it one way or the other along the magnet's axis. Below, you're looking <em>down the beam</em> at the detector screen. Set the direction the atoms' spin arrows point and the angle of the magnet, then fire.</p>
+
+  <div class="demo" id="sg-demo">
+    <canvas id="sg-canvas" width="640" height="480" role="img" aria-label="Detector screen showing where atoms land"></canvas>
+    <div class="controls">
+      <label>Spin arrow direction (prepared atoms): <output id="tilt-out">90°</output>
+        <input type="range" id="tilt" min="0" max="360" step="5" value="90">
+      </label>
+      <label>Magnet axis angle: <output id="mag-out">0°</output>
+        <input type="range" id="mag" min="0" max="180" step="5" value="0">
+      </label>
+      <div class="buttons">
+        <button id="fire1">Fire 1 atom</button>
+        <button id="fire100">Fire 100 atoms</button>
+        <button id="reset" class="secondary">Clear screen</button>
+      </div>
+      <div class="readout" aria-live="polite">
+        <div><span class="dot plus"></span> Along the magnet (“+”): <strong id="count-plus">0</strong></div>
+        <div><span class="dot minus"></span> Against the magnet (“−”): <strong id="count-minus">0</strong></div>
+        <div class="predict">Predicted chance of “+”: <strong id="predict">50%</strong></div>
+      </div>
+    </div>
+  </div>
+  <p class="hint">Things to try: point the arrow at 0° (straight up) with the magnet at 0°, and every atom goes "+". Now turn the magnet to 90° (sideways): you get 50/50, even though the atoms didn't change. Try an arrow at 60° with the magnet at 0° and you'll get "+" about 75% of the time. Angles here are measured from straight up. 0° is "up", 180° is "down", and 90° is "right".</p>
+</section>
+
+<section id="spin">
+  <h2>What is spin, physically?</h2>
+  <p>Spin is <strong>not</strong> an electron orbiting the nucleus, and nothing is actually spinning. It's a built-in property of particles, like mass or charge. Every electron always has the same amount of it. It's called "spin" because it acts as if the particle were a tiny spinning ball: it carries angular momentum and makes the particle a tiny magnet. But a literal spinning electron would need its surface to move faster than light, and as far as we know an electron has no size at all.</p>
+  <ul>
+    <li><strong>Why silver?</strong> Silver has 47 electrons. 46 of them pair up and cancel, leaving one lone outer electron with no orbital magnetism. So the whole atom's magnetism comes from that single electron's spin.</li>
+    <li><strong>Only two answers.</strong> Measured along any direction, an electron's spin comes out "up" or "down", never anything in between. That's why the beam splits into two sharp spots instead of a smear.</li>
+    <li><strong>It's everywhere.</strong> Fridge magnets (lined-up spins in iron), the structure of the periodic table (at most two electrons per orbital, one up and one down), MRI scanners and hard drives all depend on spin.</li>
+  </ul>
+</section>
+
+<section id="tilt">
+  <h2>Tilt and odds</h2>
+  <p>The spin's direction belongs to the atom: its arrow points one particular way in space. A measurement only asks one question: <em>"up or down along this magnet's axis?"</em> The odds depend on the <strong>angle between the arrow and the magnet</strong>:</p>
+  <ul>
+    <li>Arrow lined up with the magnet → 100% “+”</li>
+    <li>Arrow at right angles → 50/50</li>
+    <li>Arrow pointing the opposite way → 100% “−”</li>
+    <li>In between → chance of “+” = cos²(θ/2), where θ is the angle between them</li>
+  </ul>
+  <p>So "tilt" is always relative. The same atom can be a sure thing for one magnet and a coin flip for another. After the measurement, the arrow snaps to point exactly along the magnet's axis, one way or the other.</p>
+</section>
+
+<section id="erase">
+  <h2>Asking the same question, and a different one</h2>
+  <p>Ask the same question twice and you get the same answer. Ask a <em>different</em> question in between and the first answer is erased. Run the three-magnet experiment below to see it.</p>
+
+  <div class="demo seq" id="seq-demo">
+    <div class="seq-diagram" aria-hidden="true">
+      <div class="stage">Magnet 1<br><small>up/down<br>keep “up”</small></div>
+      <div class="arrow">→</div>
+      <div class="stage" id="stage2">Magnet 2<br><small>left/right<br>keep “right”</small></div>
+      <div class="arrow">→</div>
+      <div class="stage">Magnet 3<br><small>up/down</small></div>
+    </div>
+    <div class="controls">
+      <label class="check"><input type="checkbox" id="use-middle" checked> Include the sideways magnet in the middle</label>
+      <div class="buttons">
+        <button id="seq-run">Send 1,000 atoms</button>
+      </div>
+      <div class="bars" id="seq-bars" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="hint">Without the middle magnet, every "up" atom stays "up". With it, about half of the atoms reaching magnet 3 come out "down": the sideways measurement wiped out the earlier "up" answer.</p>
+
+  <p><strong>A common misconception:</strong> it's tempting to think each atom secretly carries both an up/down value and a left/right value and we can only read one. That isn't how it works. If an atom has a definite up/down answer, its left/right answer doesn't exist yet. It's a genuine blend, not a hidden value. Experiments testing John Bell's 1964 theorem (honoured by the 2022 Nobel Prize) have ruled out the simple "hidden labels" picture. Up/down and left/right are <em>incompatible</em> questions, just like position and speed in Heisenberg's uncertainty principle.</p>
+</section>
+
+<section id="computers">
+  <h2>How this makes a quantum computer</h2>
+  <p>A <strong>qubit</strong> is any two-answer quantum system: spin up = 0, spin down = 1. Like the spin arrow, it can point at any angle in between, which is a blend of 0 and 1 with odds set by the tilt. Real machines use electron or nuclear spins, superconducting circuits, trapped ions or photons, all following the same rules.</p>
+  <ul>
+    <li><strong>Gates</strong> are carefully timed microwave or laser pulses that rotate the arrows. Two-qubit gates make one qubit's direction depend on another's.</li>
+    <li><strong>Entanglement</strong> ties qubits' answers together. Describing n entangled qubits takes 2ⁿ numbers, so 300 qubits would need more numbers than there are atoms in the universe.</li>
+    <li><strong>Interference</strong> is where the cleverness lies. Algorithms are arranged so that the wave-like amplitudes for wrong answers cancel and the amplitude for the right answer builds up.</li>
+    <li><strong>Measurement</strong> reads each qubit as 0 or 1, giving one result per run.</li>
+  </ul>
+  <p><strong>It doesn't "try every answer at once".</strong> A measurement returns a single random outcome. Quantum algorithms only help for problems with the right structure: factoring (Shor's algorithm, a threat to today's encryption), simulating molecules and materials, and some search and optimisation problems. For everyday computing they offer nothing.</p>
+  <p><strong>The hard part is fragility.</strong> Any stray interaction with the environment acts like an accidental measurement and scrambles the qubits (<em>decoherence</em>). That's why machines are cooled close to absolute zero, and why <em>error correction</em>, which spreads one reliable qubit across many physical ones, is the big engineering challenge.</p>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>Explanations written with the help of Claude. The interactive demos are plain HTML, CSS and JavaScript with no dependencies.</p>
+</footer>
+
+<script src="demo.js"></script>
+</body>
+</html>
